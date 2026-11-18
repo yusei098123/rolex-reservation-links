@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正規店 来店予約リンク集</title>
+<meta name="description" content="ロレックス正規店（ブティック）の来店予約・抽選ページへのリンクと受付スケジュールをまとめた非公式リンク集です。">
+<style>
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --ink:#1d1f21; --muted:#5d636a; --line:#e3e1dc;
+  --accent:#2f5d62; --accent-ink:#ffffff;
+  --ok-bg:#e3f2e8; --ok:#1f6b3a; --soon-bg:#fdf1d8; --soon:#8a5a00;
+  --off-bg:#eceae6; --off:#555a60; --stop-bg:#f8e1e1; --stop:#9b2c2c;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141618; --surface:#1d2023; --ink:#eceeef; --muted:#a3a9ae; --line:#2e3236;
+    --accent:#7fb3b8; --accent-ink:#0f1214;
+    --ok-bg:#1d3a27; --ok:#9fdcb3; --soon-bg:#3d3018; --soon:#f2cf86;
+    --off-bg:#2a2d30; --off:#b5babf; --stop-bg:#402222; --stop:#f0a8a8;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141618; --surface:#1d2023; --ink:#eceeef; --muted:#a3a9ae; --line:#2e3236;
+  --accent:#7fb3b8; --accent-ink:#0f1214;
+  --ok-bg:#1d3a27; --ok:#9fdcb3; --soon-bg:#3d3018; --soon:#f2cf86;
+  --off-bg:#2a2d30; --off:#b5babf; --stop-bg:#402222; --stop:#f0a8a8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;
+  line-height:1.7;font-size:15px}
+a{color:var(--accent)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.notice{background:var(--surface);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);padding:8px 0}
+header{padding:32px 0 8px}
+h1{font-size:clamp(22px,4.5vw,30px);line-height:1.35;margin:0 0 8px;letter-spacing:.02em}
+.lead{color:var(--muted);margin:0 0 6px}
+.updated{font-size:13px;color:var(--muted)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+  padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+h2{font-size:19px;margin:36px 0 12px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.area{font-size:12px;color:var(--muted);margin:0}
+.name{font-size:17px;font-weight:700;margin:0;line-height:1.4}
+.badge{flex:none;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok)}
+.b-soon{background:var(--soon-bg);color:var(--soon)}
+.b-off{background:var(--off-bg);color:var(--off)}
+.b-stop{background:var(--stop-bg);color:var(--stop)}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+dt{color:var(--muted);white-space:nowrap}
+dd{margin:0;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;border-radius:8px;padding:9px 14px;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink);flex:1}
+.btn-sub{border:1px solid var(--line);color:var(--ink);background:transparent}
+.src{font-size:12px;color:var(--muted)}
+ol.steps,ul.cautions{padding-left:1.4em;margin:0}
+ol.steps li,ul.cautions li{margin:4px 0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="notice"><div class="wrap">※ 当サイトは個人が作成した<strong>非公式</strong>のリンク集です。ブランドおよび各ブティックとは関係ありません。最新情報は必ず各店の公式サイトでご確認ください。</div></div>
+
+<div class="wrap">
+<header>
+  <h1>ロレックス正規店<br>来店予約・抽選リンク集</h1>
+  <p class="lead">事前来店予約（リクエスト制・抽選）を行っている正規ブティックの予約ページと受付スケジュールを、1ページにまとめました。</p>
+  <p class="updated">最終確認日：<span id="updated"></span>　/　表示中の日時：<span id="now"></span></p>
+  <div class="toolbar" role="group" aria-label="地域で絞り込み" id="filters"></div>
+</header>
+
+<section>
+  <h2>今受付中・まもなく受付</h2>
+  <div class="grid" id="active"></div>
+</section>
+
+<section>
+  <h2>そのほかの店舗</h2>
+  <div class="grid" id="others"></div>
+</section>
+
+<section>
+  <h2>予約の流れ</h2>
+  <div class="box">
+    <ol class="steps">
+      <li>行きたい店舗の予約ページを開き、予約の種類（新品購入・RCPOなど）を選ぶ</li>
+      <li>受付期間中に、来店したい日と時間帯を選んでリクエストする</li>
+      <li>店舗側で抽選・確認が行われ、確定した人にだけメールが届くことが多い（届かなければ落選）</li>
+      <li>当日は確定メールと本人確認書類を持って来店する</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <h2>申し込む前に知っておきたいこと</h2>
+  <div class="box">
+    <ul class="cautions">
+      <li>受付は基本的に1週間ごと。同じ期間に何度も申し込むと無効になる場合があります。</li>
+      <li>来店時に本人確認があり、申込内容と違うと入店できません。予約の譲渡もできません。</li>
+      <li>来店は1組2名までが一般的です。</li>
+      <li>予約はあくまで「来店の機会」です。希望モデルを買えることが約束されるわけではありません。</li>
+      <li>受付時間は予告なく変わることがあります。人気の枠は早く締め切られる場合もあります。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <p>当サイトは非公式のリンク集であり、掲載している各ブランド・ブティックとは一切関係ありません。掲載内容は確認日時点の公式のお知らせなどをもとにしていますが、正確性は保証できません。予約・購入に関する判断は、必ず各店公式サイトの最新情報をもとに行ってください。</p>
+  <p>掲載内容に誤りを見つけた場合はお知らせください。</p>
+</footer>
+</div>
+
+<script>
+// ===== 更新はここだけ =====
+const UPDATED = "2026-11-18";
+
+// status: "auto"（受付期間から自動判定） / "paused"（休止中）
+// request: 受付期間（ISO形式・日本時間）。end が null なら終了日未定
+// source: "official"（公式のお知らせ） / "secondary"（二次情報。公式で要確認）
+const STORES = [
+  {
+    id:"namiki", area:"東京", name:"レキシア 銀座並木通り店",
+    url:"https://reservation.rolexboutique-lexia.jp/namiki/reservation",
+    notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
+    status:"auto", request:{start:"2026-11-16T11:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
+    visit:"11/30（月）〜12/6（日）", announce:"月曜ごろ", days:"月・火・木・金・土・日（水曜定休）",
+    slots:"11:00 / 13:00 / 15:00 / 17:00", note:"", source:"official"
+  },
+  {
+    id:"shinjuku", area:"東京", name:"レキシア 新宿店",
+    url:"https://reservation.rolexboutique-lexia.jp/shinjuku/reservation",
+    notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
+    status:"auto", request:{start:"2026-11-16T11:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
+    visit:"11/30（月）〜12/6（日）", announce:"火曜ごろ", days:"月・火・木・金・土・日（水曜定休）",
+    slots:"11:00 / 14:00 / 17:00", note:"", source:"official"
+  },
+  {
+    id:"omotesando", area:"東京", name:"ロレックス ブティック 表参道",
+    url:"https://reservation.rolexboutique-omotesando-tokyo.jp/omotesando/reservation/distinction/select",
+    notice:"https://www.rolexboutique-omotesando-tokyo.jp/rolex/info/2026/11/000356.html",
+    status:"auto", request:{start:"2026-11-10T11:00:00+09:00", end:"2026-11-15T23:59:00+09:00"},
+    visit:"11/23（月）〜11/29（日）", announce:"火曜ごろ", days:"月・火・水・金・土・日（木曜定休）",
+    slots:"11:00 / 13:00 / 15:00 / 17:00",
+    note:"次回以降の受付は公式で順次案内。RCPO（認定中古）・買取査定の予約も同じページから選べます。", source:"official"
+  },
+  {
+    id:"nihonbashi", area:"東京", name:"ロレックス ブティック 日本橋三越",
+    url:"", notice:"https://www.rolexboutique-im.jp/",
+    status:"paused", request:null,
+    visit:"—", announce:"—", days:"—", slots:"—",
+    note:"来店予約は休止中。現在は予約なしで来店できる営業（混雑時は入店できない場合あり）。", source:"secondary"
+  },
+  {
+    id:"yokohama", area:"横浜", name:"ロレックス ブティック そごう横浜",
+    url:"https://reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation",
+    notice:"https://www.rolexboutique-sogo-seibu.jp/info/2026/11/000144.html",
+    status:"auto", request:{start:"2026-11-16T10:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
+    visit:"11/30（月）〜12/6（日）", announce:"11/24（火）までに当選者へメール", days:"—",
+    slots:"—",
+    note:"11/30リニューアルオープン。予約制は12/31までの期間限定。11/16〜29は休業。", source:"official"
+  },
+  {
+    id:"nagoya", area:"名古屋", name:"レキシア 名古屋栄店",
+    url:"https://reservation.rolexboutique-lexia.jp/nagoya-sakae/reservation",
+    notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
+    status:"auto", request:{start:"2026-11-16T11:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
+    visit:"11/30（月）〜12/6（日）", announce:"月曜ごろ", days:"月・火・木・金・土・日（水曜定休）",
+    slots:"11:00 / 12:00 / 14:00 / 15:00 / 16:00", note:"", source:"official"
+  },
+  {
+    id:"osaka", area:"大阪", name:"ロレックス ブティック ヒルトンプラザ大阪",
+    url:"https://reservation.rolexboutique-hiltonplaza-osaka.jp/osaka-umeda/reservation/distinction/select",
+    notice:"https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000069.html",
+    status:"auto", request:{start:"2026-11-18T10:00:00+09:00", end:null},
+    visit:"11/30（月）来店分〜", announce:"火曜ごろ", days:"月〜日",
+    slots:"11:00★ / 13:00★ / 15:00★ / 17:00（★はデイトナ枠あり）",
+    note:"再開日時と時間帯は二次情報です。締切は予約ページでご確認ください。", source:"secondary"
+  }
+];
+// ===== ここまで =====
+
+const AREAS = ["すべて", ...new Set(STORES.map(s => s.area))];
+let current = "すべて";
+
+function fmt(d){
+  const w="日月火水木金土"[d.getDay()];
+  return `${d.getMonth()+1}/${d.getDate()}（${w}）${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+}
+function state(s, now){
+  if(s.status==="paused") return {key:"stop", label:"休止中", rank:3};
+  if(!s.request) return {key:"off", label:"公式で確認", rank:2};
+  const st=new Date(s.request.start), en=s.request.end?new Date(s.request.end):null;
+  if(now<st) return {key:"soon", label:"受付前", rank:1};
+  if(!en || now<=en) return {key:"ok", label:"受付中", rank:0};
+  return {key:"off", label:"受付終了・次回待ち", rank:2};
+}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+function card(s, now){
+  const st=state(s, now);
+  const period = s.request
+    ? `${fmt(new Date(s.request.start))} 〜 ${s.request.end?fmt(new Date(s.request.end)):"（終了日は公式で確認）"}`
+    : "—";
+  const btn = s.url
+    ? `<a class="btn btn-main" href="${esc(s.url)}" target="_blank" rel="noopener">予約ページを開く</a>`
+    : `<span class="btn btn-sub" aria-disabled="true">予約受付なし</span>`;
+  return `<article class="card">
+    <div class="card-head">
+      <div><p class="area">${esc(s.area)}</p><p class="name">${esc(s.name)}</p></div>
+      <span class="badge b-${st.key}">${st.label}</span>
+    </div>
+    <dl>
+      <dt>受付期間</dt><dd>${esc(period)}</dd>
+      <dt>来店対象</dt><dd>${esc(s.visit)}</dd>
+      <dt>結果連絡</dt><dd>${esc(s.announce)}</dd>
+      <dt>来店曜日</dt><dd>${esc(s.days)}</dd>
+      <dt>時間帯</dt><dd>${esc(s.slots)}</dd>
+    </dl>
+    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+    <div class="actions">
+      ${btn}
+      <a class="btn btn-sub" href="${esc(s.notice)}" target="_blank" rel="noopener">公式のお知らせ</a>
+    </div>
+    <span class="src">情報源：${s.source==="official"?"公式のお知らせ":"二次情報（公式で要確認）"}</span>
+  </article>`;
+}
+
+function render(){
+  const now=new Date();
+  document.getElementById("now").textContent=fmt(now);
+  const list=STORES.filter(s=>current==="すべて"||s.area===current)
+    .map(s=>({s,st:state(s,now)})).sort((a,b)=>a.st.rank-b.st.rank);
+  const act=list.filter(x=>x.st.rank<=1), oth=list.filter(x=>x.st.rank>1);
+  document.getElementById("active").innerHTML = act.length?act.map(x=>card(x.s,now)).join(""):'<p class="empty">該当する店舗はありません。</p>';
+  document.getElementById("others").innerHTML = oth.length?oth.map(x=>card(x.s,now)).join(""):'<p class="empty">該当する店舗はありません。</p>';
+}
+
+const f=document.getElementById("filters");
+f.innerHTML=AREAS.map(a=>`<button class="chip" aria-pressed="${a===current}" data-a="${a}">${a}</button>`).join("");
+f.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  current=b.dataset.a;
+  f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.a===current));
+  render();
+});
+const u=new Date(UPDATED+"T00:00:00+09:00");
+document.getElementById("updated").textContent=`${u.getFullYear()}年${u.getMonth()+1}月${u.getDate()}日`;
+render();
+</script>
+</body>
+</html>

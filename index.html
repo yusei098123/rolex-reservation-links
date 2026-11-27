@@ -123,69 +123,72 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font
 
 <script>
 // ===== 更新はここだけ =====
-const UPDATED = "2026-11-18";
+const UPDATED = "2026-11-27";
 
 // status: "auto"（受付期間から自動判定） / "paused"（休止中）
 // request: 受付期間（ISO形式・日本時間）。end が null なら終了日未定
-// source: "official"（公式のお知らせ） / "secondary"（二次情報。公式で要確認）
+// source: "official"（公式のお知らせ・予約ページ） / "estimated"（公式の傾向からの推定） / "secondary"（二次情報。公式で要確認）
 const STORES = [
   {
     id:"namiki", area:"東京", name:"レキシア 銀座並木通り店",
     url:"https://reservation.rolexboutique-lexia.jp/namiki/reservation",
     notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
-    status:"auto", request:{start:"2026-11-16T11:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
-    visit:"11/30（月）〜12/6（日）", announce:"月曜ごろ", days:"月・火・木・金・土・日（水曜定休）",
-    slots:"11:00 / 13:00 / 15:00 / 17:00", note:"", source:"official"
+    status:"auto", request:{start:"2026-11-23T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
+    visit:"12/7（月）〜12/13（日）", announce:"確定した人にだけメール", days:"月〜日（12月は水曜も営業）",
+    slots:"11:00 / 13:00 / 15:00",
+    note:"受付期間は予約ページに記載がないため、前回（月曜11:00〜日曜23:59）からの推定です。12/2（水）は休業。17:00枠は今回の予約ページにありません。", source:"estimated"
   },
   {
     id:"shinjuku", area:"東京", name:"レキシア 新宿店",
     url:"https://reservation.rolexboutique-lexia.jp/shinjuku/reservation",
-    notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
-    status:"auto", request:{start:"2026-11-16T11:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
-    visit:"11/30（月）〜12/6（日）", announce:"火曜ごろ", days:"月・火・木・金・土・日（水曜定休）",
-    slots:"11:00 / 14:00 / 17:00", note:"", source:"official"
+    notice:"https://www.rolexboutique-lexia.jp/info/2026/12/000309.html",
+    status:"auto", request:{start:"2026-11-23T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
+    visit:"12/7（月）〜12/13（日）", announce:"確定した人にだけメール", days:"月〜日（12月は水曜も営業）",
+    slots:"11:00 / 14:00 / 17:00",
+    note:"受付期間は予約ページに記載がないため、前回（月曜11:00〜日曜23:59）からの推定です。", source:"estimated"
   },
   {
     id:"omotesando", area:"東京", name:"ロレックス ブティック 表参道",
     url:"https://reservation.rolexboutique-omotesando-tokyo.jp/omotesando/reservation/distinction/select",
     notice:"https://www.rolexboutique-omotesando-tokyo.jp/rolex/info/2026/11/000356.html",
-    status:"auto", request:{start:"2026-11-10T11:00:00+09:00", end:"2026-11-15T23:59:00+09:00"},
-    visit:"11/23（月）〜11/29（日）", announce:"火曜ごろ", days:"月・火・水・金・土・日（木曜定休）",
+    status:"auto", request:{start:"2026-11-24T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
+    visit:"12/7（月）〜12/13（日）※木曜を除く", announce:"確定した人にメール", days:"月・火・水・金・土・日（木曜定休）",
     slots:"11:00 / 13:00 / 15:00 / 17:00",
-    note:"次回以降の受付は公式で順次案内。RCPO（認定中古）・買取査定の予約も同じページから選べます。", source:"official"
+    note:"受付期間は予約ページに記載がないため、前回（火曜11:00〜日曜23:59）からの推定です。RCPO（認定中古）・買取査定の予約も同じページから選べます。", source:"estimated"
   },
   {
     id:"nihonbashi", area:"東京", name:"ロレックス ブティック 日本橋三越",
     url:"", notice:"https://www.rolexboutique-im.jp/",
     status:"paused", request:null,
     visit:"—", announce:"—", days:"—", slots:"—",
-    note:"来店予約は休止中。現在は予約なしで来店できる営業（混雑時は入店できない場合あり）。", source:"secondary"
+    note:"来店予約は休止中（再開のお知らせなし）。お問い合わせフォームも10/22から休止中。", source:"official"
   },
   {
     id:"yokohama", area:"横浜", name:"ロレックス ブティック そごう横浜",
     url:"https://reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation",
-    notice:"https://www.rolexboutique-sogo-seibu.jp/info/2026/11/000144.html",
-    status:"auto", request:{start:"2026-11-16T10:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
-    visit:"11/30（月）〜12/6（日）", announce:"11/24（火）までに当選者へメール", days:"—",
-    slots:"—",
-    note:"11/30リニューアルオープン。予約制は12/31までの期間限定。11/16〜29は休業。", source:"official"
+    notice:"https://www.rolexboutique-sogo-seibu.jp/info/2026/11/000147.html",
+    status:"auto", request:{start:"2026-11-23T10:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
+    visit:"12/7（月）〜12/13（日）", announce:"毎週火曜15:00以降にメール", days:"月〜日",
+    slots:"12:00 / 14:00",
+    note:"受付は月〜日曜（開始時刻は前回の10:00を参考にしています）。11/30に2・3階へ移転してリニューアルオープン。予約制は12/31までの期間限定。次回：11/30〜12/6受付（12/14〜20来店分）、12/7〜13受付（12/21〜27来店分）、12/14〜20受付（12/28〜31来店分）。", source:"official"
   },
   {
     id:"nagoya", area:"名古屋", name:"レキシア 名古屋栄店",
     url:"https://reservation.rolexboutique-lexia.jp/nagoya-sakae/reservation",
-    notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
-    status:"auto", request:{start:"2026-11-16T11:00:00+09:00", end:"2026-11-22T23:59:00+09:00"},
-    visit:"11/30（月）〜12/6（日）", announce:"月曜ごろ", days:"月・火・木・金・土・日（水曜定休）",
-    slots:"11:00 / 12:00 / 14:00 / 15:00 / 16:00", note:"", source:"official"
+    notice:"https://www.rolexboutique-lexia.jp/info/2026/12/000309.html",
+    status:"auto", request:{start:"2026-11-23T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
+    visit:"12/7（月）〜12/13（日）", announce:"確定した人にだけメール", days:"月〜日（12月は水曜も営業）",
+    slots:"11:00 / 12:00 / 14:00 / 15:00 / 16:00",
+    note:"受付期間は予約ページに記載がないため、前回（月曜11:00〜日曜23:59）からの推定です。", source:"estimated"
   },
   {
     id:"osaka", area:"大阪", name:"ロレックス ブティック ヒルトンプラザ大阪",
     url:"https://reservation.rolexboutique-hiltonplaza-osaka.jp/osaka-umeda/reservation/distinction/select",
     notice:"https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000069.html",
-    status:"auto", request:{start:"2026-11-18T10:00:00+09:00", end:null},
-    visit:"11/30（月）来店分〜", announce:"火曜ごろ", days:"月〜日",
-    slots:"11:00★ / 13:00★ / 15:00★ / 17:00（★はデイトナ枠あり）",
-    note:"再開日時と時間帯は二次情報です。締切は予約ページでご確認ください。", source:"secondary"
+    status:"auto", request:{start:"2026-11-25T10:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
+    visit:"12/7（月）〜12/13（日）", announce:"確定した人にメール", days:"月〜日",
+    slots:"11:00 / 13:00 / 15:00 / 17:00（デイトナは専用の予約枠）",
+    note:"毎週水曜10:00〜日曜23:59に、2週間先の月〜日曜分を受付（予約ページに記載）。デイトナ希望の人は「来店予約（コスモグラフ デイトナ）」を選びます。", source:"official"
   }
 ];
 // ===== ここまで =====
@@ -232,7 +235,7 @@ function card(s, now){
       ${btn}
       <a class="btn btn-sub" href="${esc(s.notice)}" target="_blank" rel="noopener">公式のお知らせ</a>
     </div>
-    <span class="src">情報源：${s.source==="official"?"公式のお知らせ":"二次情報（公式で要確認）"}</span>
+    <span class="src">情報源：${({official:"公式のお知らせ・予約ページ",estimated:"公式の傾向からの推定",secondary:"二次情報（公式で要確認）"})[s.source]}</span>
   </article>`;
 }
 

@@ -135,21 +135,34 @@ function fmt(d){
   const w="日月火水木金土"[d.getDay()];
   return `${d.getMonth()+1}/${d.getDate()}（${w}）${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
 }
+// Weekly windows: if the stored window has ended (data not refreshed yet),
+// roll it forward by whole weeks so the badge stays right between daily updates.
+function windowFor(s, now){
+  if(!s.request || !s.request.end) return {req:s.request, shifted:0};
+  let st=new Date(s.request.start), en=new Date(s.request.end), k=0;
+  while(s.source==="auto" && now>en && k<2){
+    st=new Date(st.getTime()+7*864e5); en=new Date(en.getTime()+7*864e5); k++;
+  }
+  return {req:{start:st, end:en}, shifted:k};
+}
 function state(s, now){
   if(s.status==="paused") return {key:"stop", label:"休止中", rank:3};
   if(!s.request) return {key:"off", label:"公式で確認", rank:2};
-  const st=new Date(s.request.start), en=s.request.end?new Date(s.request.end):null;
-  if(now<st) return {key:"soon", label:"受付前", rank:1};
+  const w=windowFor(s, now);
+  const st=new Date(w.req.start), en=w.req.end?new Date(w.req.end):null;
+  if(now<st) return {key:"soon", label:w.shifted?"次回受付待ち":"受付前", rank:1};
   if(!en || now<=en) return {key:"ok", label:"受付中", rank:0};
-  return {key:"off", label:"受付終了・次回待ち", rank:2};
+  return {key:"off", label:"公式で確認", rank:2};
 }
 function esc(t){return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 function card(s, now){
   const st=state(s, now);
-  const period = s.request
-    ? `${fmt(new Date(s.request.start))} 〜 ${s.request.end?fmt(new Date(s.request.end)):"（終了日は公式で確認）"}`
+  const w=windowFor(s, now);
+  const period = w.req
+    ? `${fmt(new Date(w.req.start))} 〜 ${w.req.end?fmt(new Date(w.req.end)):"（終了日は公式で確認）"}`
     : "—";
+  const stale = w.shifted ? `<p class="note">※ 次の週の受付期間を表示しています。来店日・時間帯は自動更新前のため、予約ページでご確認ください。</p>` : "";
   const btn = s.url
     ? `<a class="btn btn-main" href="${esc(s.url)}" target="_blank" rel="noopener">予約ページを開く</a>`
     : `<span class="btn btn-sub" aria-disabled="true">予約受付なし</span>`;
@@ -166,7 +179,7 @@ function card(s, now){
       <dt>時間帯</dt><dd>${esc(s.slots)}${s.slots_extra?`<br>${esc(s.slots_extra)}`:""}</dd>
       <dt>結果連絡</dt><dd>${esc(s.announce)}</dd>
     </dl>
-    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}${warn}
+    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}${stale}${warn}
     <div class="actions">
       ${btn}
       <a class="btn btn-sub" href="${esc(s.notice)}" target="_blank" rel="noopener">公式サイト</a>

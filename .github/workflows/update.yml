@@ -3,6 +3,7 @@ name: Update reservation data
 on:
   schedule:
     - cron: "0 23 * * *"   # 08:00 JST daily
+    - cron: "30 2 * * *"   # 11:30 JST daily (after Mon 11:00 / Tue 11:00 / Wed 10:00 openings)
   workflow_dispatch:
   push:
     branches: [main]

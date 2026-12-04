@@ -1,0 +1,254 @@
+{
+  "updated_at": "2026-12-04T18:35+09:00",
+  "checked_at": "2026-12-04T18:35+09:00",
+  "stores": [
+    {
+      "id": "namiki",
+      "area": "東京",
+      "name": "レキシア 銀座並木通り店",
+      "url": "https://reservation.rolexboutique-lexia.jp/namiki/reservation",
+      "notice": "https://www.rolexboutique-lexia.jp/",
+      "status": "auto",
+      "auto": {
+        "select_url": "https://reservation.rolexboutique-lexia.jp/namiki/reservation",
+        "func": 1,
+        "rule": "lexia"
+      },
+      "request": {
+        "start": "2026-11-30T11:00:00+09:00",
+        "end": "2026-12-06T23:59:00+09:00"
+      },
+      "request_note": "推定（月曜11:00〜日曜23:59）",
+      "visit": "12/14（月）〜12/20（日）",
+      "days": "月〜日",
+      "slots": "11:00 / 13:00 / 15:00",
+      "slots_extra": "",
+      "announce": "確定した人にだけメール",
+      "note": "",
+      "source": "auto",
+      "fetched_at": "2026-12-04T18:35+09:00",
+      "fetch_ok": true
+    },
+    {
+      "id": "shinjuku",
+      "area": "東京",
+      "name": "レキシア 新宿店",
+      "url": "https://reservation.rolexboutique-lexia.jp/shinjuku/reservation",
+      "notice": "https://www.rolexboutique-lexia.jp/",
+      "status": "auto",
+      "auto": {
+        "select_url": "https://reservation.rolexboutique-lexia.jp/shinjuku/reservation",
+        "func": 1,
+        "rule": "lexia"
+      },
+      "request": {
+        "start": "2026-11-30T11:00:00+09:00",
+        "end": "2026-12-06T23:59:00+09:00"
+      },
+      "request_note": "推定（月曜11:00〜日曜23:59）",
+      "visit": "12/14（月）〜12/20（日）",
+      "days": "月〜日",
+      "slots": "11:00 / 14:00 / 17:00",
+      "slots_extra": "",
+      "announce": "確定した人にだけメール",
+      "note": "",
+      "source": "auto",
+      "fetched_at": "2026-12-04T18:35+09:00",
+      "fetch_ok": true
+    },
+    {
+      "id": "omotesando",
+      "area": "東京",
+      "name": "ロレックス ブティック 表参道",
+      "url": "https://reservation.rolexboutique-omotesando-tokyo.jp/omotesando/reservation/distinction/select",
+      "notice": "https://www.rolexboutique-omotesando-tokyo.jp/rolex/",
+      "status": "auto",
+      "auto": {
+        "select_url": "https://reservation.rolexboutique-omotesando-tokyo.jp/omotesando/reservation/distinction/select",
+        "func": 1,
+        "rule": "omotesando"
+      },
+      "request": {
+        "start": "2026-12-01T11:00:00+09:00",
+        "end": "2026-12-06T23:59:00+09:00"
+      },
+      "request_note": "推定（火曜11:00〜日曜23:59）",
+      "visit": "12/14（月）〜12/20（日）",
+      "days": "12/17（木）は選べません",
+      "slots": "11:00 / 13:00 / 15:00 / 17:00",
+      "slots_extra": "",
+      "announce": "確定した人にメール",
+      "note": "RCPO（認定中古）・買取査定の予約も同じページから選べます。",
+      "source": "auto",
+      "fetched_at": "2026-12-04T18:35+09:00",
+      "fetch_ok": true
+    },
+    {
+      "id": "nihonbashi",
+      "area": "東京",
+      "name": "ロレックス ブティック 日本橋三越",
+      "url": "",
+      "notice": "https://www.rolexboutique-im.jp/",
+      "status": "paused",
+      "request": null,
+      "request_note": "",
+      "visit": "—",
+      "days": "—",
+      "slots": "—",
+      "slots_extra": "",
+      "announce": "—",
+      "note": "来店予約は休止中。現在は予約なしで来店できる営業です（混雑時は入店できない場合あり）。",
+      "source": "manual"
+    },
+    {
+      "id": "yokohama",
+      "area": "横浜",
+      "name": "ロレックス ブティック そごう横浜",
+      "url": "https://reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation",
+      "notice": "https://www.rolexboutique-sogo-seibu.jp/",
+      "status": "auto",
+      "auto": {
+        "select_url": "https://reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation",
+        "func": 1,
+        "rule": "sogo"
+      },
+      "request": {
+        "start": "2026-11-30T10:00:00+09:00",
+        "end": "2026-12-06T23:59:00+09:00"
+      },
+      "request_note": "月〜日曜（公式の日程表より。開始時刻は推定）",
+      "visit": "12/14（月）〜12/20（日）",
+      "days": "月〜日",
+      "slots": "12:00 / 14:00",
+      "slots_extra": "",
+      "announce": "毎週火曜15:00以降にメール",
+      "note": "予約制は12/31来店分までの期間限定です。",
+      "source": "auto",
+      "fetched_at": "2026-12-04T18:35+09:00",
+      "fetch_ok": true
+    },
+    {
+      "id": "nagoya",
+      "area": "名古屋",
+      "name": "レキシア 名古屋栄店",
+      "url": "https://reservation.rolexboutique-lexia.jp/nagoya-sakae/reservation",
+      "notice": "https://www.rolexboutique-lexia.jp/",
+      "status": "auto",
+      "auto": {
+        "select_url": "https://reservation.rolexboutique-lexia.jp/nagoya-sakae/reservation",
+        "func": 1,
+        "rule": "lexia"
+      },
+      "request": {
+        "start": "2026-11-30T11:00:00+09:00",
+        "end": "2026-12-06T23:59:00+09:00"
+      },
+      "request_note": "推定（月曜11:00〜日曜23:59）",
+      "visit": "12/14（月）〜12/20（日）",
+      "days": "月〜日",
+      "slots": "11:00 / 12:00 / 14:00 / 15:00 / 16:00",
+      "slots_extra": "",
+      "announce": "確定した人にだけメール",
+      "note": "",
+      "source": "auto",
+      "fetched_at": "2026-12-04T18:35+09:00",
+      "fetch_ok": true
+    },
+    {
+      "id": "osaka",
+      "area": "大阪",
+      "name": "ロレックス ブティック ヒルトンプラザ大阪",
+      "url": "https://reservation.rolexboutique-hiltonplaza-osaka.jp/osaka-umeda/reservation/distinction/select",
+      "notice": "https://www.rolexboutique-hiltonplaza-osaka.jp/",
+      "status": "auto",
+      "auto": {
+        "select_url": "https://reservation.rolexboutique-hiltonplaza-osaka.jp/osaka-umeda/reservation/distinction/select",
+        "func": 1,
+        "daytona_func": 4,
+        "rule": "hilton"
+      },
+      "request": {
+        "start": "2026-12-02T10:00:00+09:00",
+        "end": "2026-12-06T23:59:00+09:00"
+      },
+      "request_note": "毎週水曜10:00〜日曜23:59（予約ページに記載）",
+      "visit": "12/14（月）〜12/20（日）",
+      "days": "12/16（水）は選べません",
+      "slots": "11:00 / 13:00 / 15:00 / 17:00",
+      "slots_extra": "デイトナ専用枠：11:00 / 13:00 / 15:00",
+      "announce": "確定した人にメール",
+      "note": "デイトナ希望の人は「来店予約（コスモグラフ デイトナ）」を選びます。",
+      "source": "auto",
+      "fetched_at": "2026-12-04T18:35+09:00",
+      "fetch_ok": true
+    }
+  ],
+  "notices": {
+    "lexia": [
+      {
+        "url": "https://www.rolexboutique-lexia.jp/info/2026/12/000309.html",
+        "title": "12月の定休日について"
+      },
+      {
+        "url": "https://www.rolexboutique-lexia.jp/info/2026/12/000310.html",
+        "title": "年末年始の休業のお知らせ"
+      },
+      {
+        "url": "https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
+        "title": "「来店予約サービス」再開のお知らせ"
+      },
+      {
+        "url": "https://www.rolexboutique-lexia.jp/info/2026/10/000305.html",
+        "title": "「お問い合わせフォーム」メンテナンスのお知らせ"
+      }
+    ],
+    "omotesando": [
+      {
+        "url": "https://www.rolexboutique-omotesando-tokyo.jp/rolex/info/2024/11/000348.html",
+        "title": "ロレックス ウォッチの買取サービスについて"
+      },
+      {
+        "url": "https://www.rolexboutique-omotesando-tokyo.jp/rolex/info/2026/11/000358.html",
+        "title": "来店予約サービスのお知らせ"
+      },
+      {
+        "url": "https://www.rolexboutique-omotesando-tokyo.jp/rolex/info/2026/11/000357.html",
+        "title": "「お問い合わせフォーム」再開のお知らせ"
+      }
+    ],
+    "hilton": [
+      {
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000069.html",
+        "title": "来店予約サービスのご案内"
+      },
+      {
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000067.html",
+        "title": "「お問い合わせフォーム」再開のお知らせ"
+      },
+      {
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/06/000063.html",
+        "title": "ロレックス ウォッチの買取サービスについて"
+      }
+    ],
+    "sogo": [
+      {
+        "url": "https://www.rolexboutique-sogo-seibu.jp/info/2026/11/000145.html",
+        "title": "ロレックス ブティック そごう横浜 リニューアルオープンのお知らせ"
+      },
+      {
+        "url": "https://www.rolexboutique-sogo-seibu.jp/info/2026/11/000148.html",
+        "title": "「お問い合わせフォーム」再開のお知らせ"
+      }
+    ],
+    "im": [
+      {
+        "url": "https://www.rolexboutique-im.jp/info/2026/12/000257.html",
+        "title": "年末年始の営業時間変更のお知らせ"
+      },
+      {
+        "url": "https://www.rolexboutique-im.jp/info/2026/10/000255.html",
+        "title": "「お問い合わせフォーム」メンテナンスのお知らせ"
+      }
+    ]
+  }
+}

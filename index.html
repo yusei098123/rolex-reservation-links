@@ -56,6 +56,7 @@ h2{font-size:19px;margin:36px 0 12px;padding-left:10px;border-left:4px solid var
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
 dt{color:var(--muted);white-space:nowrap}
 dd{margin:0;overflow-wrap:anywhere}
+dd small{color:var(--muted);font-size:12px}
 .note{font-size:13px;color:var(--muted);background:var(--bg);border-radius:8px;padding:8px 10px;margin:0}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;border-radius:8px;padding:9px 14px;text-align:center}
@@ -76,7 +77,7 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font
 <header>
   <h1>ロレックス正規店<br>来店予約・抽選リンク集</h1>
   <p class="lead">事前来店予約（リクエスト制・抽選）を行っている正規ブティックの予約ページと受付スケジュールを、1ページにまとめました。</p>
-  <p class="updated">最終確認日：<span id="updated"></span>　/　表示中の日時：<span id="now"></span></p>
+  <p class="updated">最終自動チェック：<span id="updated"></span>　/　表示中の日時：<span id="now"></span></p>
   <div class="toolbar" role="group" aria-label="地域で絞り込み" id="filters"></div>
 </header>
 
@@ -122,78 +123,12 @@ footer{margin:48px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font
 </div>
 
 <script>
-// ===== 更新はここだけ =====
-const UPDATED = "2026-11-27";
-
-// status: "auto"（受付期間から自動判定） / "paused"（休止中）
-// request: 受付期間（ISO形式・日本時間）。end が null なら終了日未定
-// source: "official"（公式のお知らせ・予約ページ） / "estimated"（公式の傾向からの推定） / "secondary"（二次情報。公式で要確認）
-const STORES = [
-  {
-    id:"namiki", area:"東京", name:"レキシア 銀座並木通り店",
-    url:"https://reservation.rolexboutique-lexia.jp/namiki/reservation",
-    notice:"https://www.rolexboutique-lexia.jp/info/2026/11/000308.html",
-    status:"auto", request:{start:"2026-11-23T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
-    visit:"12/7（月）〜12/13（日）", announce:"確定した人にだけメール", days:"月〜日（12月は水曜も営業）",
-    slots:"11:00 / 13:00 / 15:00",
-    note:"受付期間は予約ページに記載がないため、前回（月曜11:00〜日曜23:59）からの推定です。12/2（水）は休業。17:00枠は今回の予約ページにありません。", source:"estimated"
-  },
-  {
-    id:"shinjuku", area:"東京", name:"レキシア 新宿店",
-    url:"https://reservation.rolexboutique-lexia.jp/shinjuku/reservation",
-    notice:"https://www.rolexboutique-lexia.jp/info/2026/12/000309.html",
-    status:"auto", request:{start:"2026-11-23T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
-    visit:"12/7（月）〜12/13（日）", announce:"確定した人にだけメール", days:"月〜日（12月は水曜も営業）",
-    slots:"11:00 / 14:00 / 17:00",
-    note:"受付期間は予約ページに記載がないため、前回（月曜11:00〜日曜23:59）からの推定です。", source:"estimated"
-  },
-  {
-    id:"omotesando", area:"東京", name:"ロレックス ブティック 表参道",
-    url:"https://reservation.rolexboutique-omotesando-tokyo.jp/omotesando/reservation/distinction/select",
-    notice:"https://www.rolexboutique-omotesando-tokyo.jp/rolex/info/2026/11/000356.html",
-    status:"auto", request:{start:"2026-11-24T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
-    visit:"12/7（月）〜12/13（日）※木曜を除く", announce:"確定した人にメール", days:"月・火・水・金・土・日（木曜定休）",
-    slots:"11:00 / 13:00 / 15:00 / 17:00",
-    note:"受付期間は予約ページに記載がないため、前回（火曜11:00〜日曜23:59）からの推定です。RCPO（認定中古）・買取査定の予約も同じページから選べます。", source:"estimated"
-  },
-  {
-    id:"nihonbashi", area:"東京", name:"ロレックス ブティック 日本橋三越",
-    url:"", notice:"https://www.rolexboutique-im.jp/",
-    status:"paused", request:null,
-    visit:"—", announce:"—", days:"—", slots:"—",
-    note:"来店予約は休止中（再開のお知らせなし）。お問い合わせフォームも10/22から休止中。", source:"official"
-  },
-  {
-    id:"yokohama", area:"横浜", name:"ロレックス ブティック そごう横浜",
-    url:"https://reservation.rolexboutique-sogo-seibu.jp/yokohama/reservation",
-    notice:"https://www.rolexboutique-sogo-seibu.jp/info/2026/11/000147.html",
-    status:"auto", request:{start:"2026-11-23T10:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
-    visit:"12/7（月）〜12/13（日）", announce:"毎週火曜15:00以降にメール", days:"月〜日",
-    slots:"12:00 / 14:00",
-    note:"受付は月〜日曜（開始時刻は前回の10:00を参考にしています）。11/30に2・3階へ移転してリニューアルオープン。予約制は12/31までの期間限定。次回：11/30〜12/6受付（12/14〜20来店分）、12/7〜13受付（12/21〜27来店分）、12/14〜20受付（12/28〜31来店分）。", source:"official"
-  },
-  {
-    id:"nagoya", area:"名古屋", name:"レキシア 名古屋栄店",
-    url:"https://reservation.rolexboutique-lexia.jp/nagoya-sakae/reservation",
-    notice:"https://www.rolexboutique-lexia.jp/info/2026/12/000309.html",
-    status:"auto", request:{start:"2026-11-23T11:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
-    visit:"12/7（月）〜12/13（日）", announce:"確定した人にだけメール", days:"月〜日（12月は水曜も営業）",
-    slots:"11:00 / 12:00 / 14:00 / 15:00 / 16:00",
-    note:"受付期間は予約ページに記載がないため、前回（月曜11:00〜日曜23:59）からの推定です。", source:"estimated"
-  },
-  {
-    id:"osaka", area:"大阪", name:"ロレックス ブティック ヒルトンプラザ大阪",
-    url:"https://reservation.rolexboutique-hiltonplaza-osaka.jp/osaka-umeda/reservation/distinction/select",
-    notice:"https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000069.html",
-    status:"auto", request:{start:"2026-11-25T10:00:00+09:00", end:"2026-11-29T23:59:00+09:00"},
-    visit:"12/7（月）〜12/13（日）", announce:"確定した人にメール", days:"月〜日",
-    slots:"11:00 / 13:00 / 15:00 / 17:00（デイトナは専用の予約枠）",
-    note:"毎週水曜10:00〜日曜23:59に、2週間先の月〜日曜分を受付（予約ページに記載）。デイトナ希望の人は「来店予約（コスモグラフ デイトナ）」を選びます。", source:"official"
-  }
-];
-// ===== ここまで =====
-
-const AREAS = ["すべて", ...new Set(STORES.map(s => s.area))];
+// Store data lives in data.json (updated daily by .github/workflows/update.yml).
+const SOURCE_LABEL = {
+  auto: "来店日・時間帯は公式予約ページから自動取得",
+  manual: "公式のお知らせをもとに手動で更新"
+};
+let STORES = [];
 let current = "すべて";
 
 function fmt(d){
@@ -208,7 +143,7 @@ function state(s, now){
   if(!en || now<=en) return {key:"ok", label:"受付中", rank:0};
   return {key:"off", label:"受付終了・次回待ち", rank:2};
 }
-function esc(t){return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function esc(t){return String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 
 function card(s, now){
   const st=state(s, now);
@@ -218,24 +153,25 @@ function card(s, now){
   const btn = s.url
     ? `<a class="btn btn-main" href="${esc(s.url)}" target="_blank" rel="noopener">予約ページを開く</a>`
     : `<span class="btn btn-sub" aria-disabled="true">予約受付なし</span>`;
+  const warn = s.fetch_ok===false ? `<p class="note">※ 直近の自動取得に失敗したため、前回の情報を表示しています。</p>` : "";
   return `<article class="card">
     <div class="card-head">
       <div><p class="area">${esc(s.area)}</p><p class="name">${esc(s.name)}</p></div>
       <span class="badge b-${st.key}">${st.label}</span>
     </div>
     <dl>
-      <dt>受付期間</dt><dd>${esc(period)}</dd>
+      <dt>受付期間</dt><dd>${esc(period)}${s.request_note?`<br><small>${esc(s.request_note)}</small>`:""}</dd>
       <dt>来店対象</dt><dd>${esc(s.visit)}</dd>
-      <dt>結果連絡</dt><dd>${esc(s.announce)}</dd>
       <dt>来店曜日</dt><dd>${esc(s.days)}</dd>
-      <dt>時間帯</dt><dd>${esc(s.slots)}</dd>
+      <dt>時間帯</dt><dd>${esc(s.slots)}${s.slots_extra?`<br>${esc(s.slots_extra)}`:""}</dd>
+      <dt>結果連絡</dt><dd>${esc(s.announce)}</dd>
     </dl>
-    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}
+    ${s.note?`<p class="note">${esc(s.note)}</p>`:""}${warn}
     <div class="actions">
       ${btn}
-      <a class="btn btn-sub" href="${esc(s.notice)}" target="_blank" rel="noopener">公式のお知らせ</a>
+      <a class="btn btn-sub" href="${esc(s.notice)}" target="_blank" rel="noopener">公式サイト</a>
     </div>
-    <span class="src">情報源：${({official:"公式のお知らせ・予約ページ",estimated:"公式の傾向からの推定",secondary:"二次情報（公式で要確認）"})[s.source]}</span>
+    <span class="src">情報源：${esc(SOURCE_LABEL[s.source]||"")}</span>
   </article>`;
 }
 
@@ -245,21 +181,31 @@ function render(){
   const list=STORES.filter(s=>current==="すべて"||s.area===current)
     .map(s=>({s,st:state(s,now)})).sort((a,b)=>a.st.rank-b.st.rank);
   const act=list.filter(x=>x.st.rank<=1), oth=list.filter(x=>x.st.rank>1);
-  document.getElementById("active").innerHTML = act.length?act.map(x=>card(x.s,now)).join(""):'<p class="empty">該当する店舗はありません。</p>';
-  document.getElementById("others").innerHTML = oth.length?oth.map(x=>card(x.s,now)).join(""):'<p class="empty">該当する店舗はありません。</p>';
+  const empty='<p class="empty">該当する店舗はありません。</p>';
+  document.getElementById("active").innerHTML = act.length?act.map(x=>card(x.s,now)).join(""):empty;
+  document.getElementById("others").innerHTML = oth.length?oth.map(x=>card(x.s,now)).join(""):empty;
 }
 
-const f=document.getElementById("filters");
-f.innerHTML=AREAS.map(a=>`<button class="chip" aria-pressed="${a===current}" data-a="${a}">${a}</button>`).join("");
-f.addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return;
-  current=b.dataset.a;
-  f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.a===current));
+function setupFilters(){
+  const areas=["すべて", ...new Set(STORES.map(s=>s.area))];
+  const f=document.getElementById("filters");
+  f.innerHTML=areas.map(a=>`<button class="chip" aria-pressed="${a===current}" data-a="${a}">${a}</button>`).join("");
+  f.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    current=b.dataset.a;
+    f.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.a===current));
+    render();
+  });
+}
+
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  STORES=d.stores;
+  document.getElementById("updated").textContent=fmt(new Date(d.checked_at));
+  setupFilters();
   render();
+}).catch(()=>{
+  document.getElementById("active").innerHTML='<p class="empty">データを読み込めませんでした。時間をおいて再度お試しください。</p>';
 });
-const u=new Date(UPDATED+"T00:00:00+09:00");
-document.getElementById("updated").textContent=`${u.getFullYear()}年${u.getMonth()+1}月${u.getDate()}日`;
-render();
 </script>
 </body>
 </html>

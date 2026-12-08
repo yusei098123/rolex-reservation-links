@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07T12:52+09:00",
-  "checked_at": "2026-12-07T20:51+09:00",
+  "updated_at": "2026-12-08T16:56+09:00",
+  "checked_at": "2026-12-08T16:56+09:00",
   "stores": [
     {
       "id": "namiki",
@@ -26,7 +26,7 @@
       "announce": "確定した人にだけメール",
       "note": "",
       "source": "auto",
-      "fetched_at": "2026-12-07T20:51+09:00",
+      "fetched_at": "2026-12-08T16:56+09:00",
       "fetch_ok": true
     },
     {
@@ -53,7 +53,7 @@
       "announce": "確定した人にだけメール",
       "note": "",
       "source": "auto",
-      "fetched_at": "2026-12-07T20:51+09:00",
+      "fetched_at": "2026-12-08T16:56+09:00",
       "fetch_ok": true
     },
     {
@@ -80,7 +80,7 @@
       "announce": "確定した人にメール",
       "note": "RCPO（認定中古）・買取査定の予約も同じページから選べます。",
       "source": "auto",
-      "fetched_at": "2026-12-07T20:51+09:00",
+      "fetched_at": "2026-12-08T16:56+09:00",
       "fetch_ok": true
     },
     {
@@ -124,7 +124,7 @@
       "announce": "毎週火曜15:00以降にメール",
       "note": "予約制は12/31来店分までの期間限定です。",
       "source": "auto",
-      "fetched_at": "2026-12-07T20:51+09:00",
+      "fetched_at": "2026-12-08T16:56+09:00",
       "fetch_ok": true
     },
     {
@@ -151,7 +151,7 @@
       "announce": "確定した人にだけメール",
       "note": "",
       "source": "auto",
-      "fetched_at": "2026-12-07T20:51+09:00",
+      "fetched_at": "2026-12-08T16:56+09:00",
       "fetch_ok": true
     },
     {
@@ -222,15 +222,19 @@
     ],
     "hilton": [
       {
-        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000069.html",
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/rolex/info/2026/12/000071.html",
+        "title": "RCPO(ロレックス認定中古時計)プログラム 導入開始について"
+      },
+      {
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/rolex/info/2026/11/000069.html",
         "title": "来店予約サービスのご案内"
       },
       {
-        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/11/000067.html",
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/rolex/info/2026/11/000067.html",
         "title": "「お問い合わせフォーム」再開のお知らせ"
       },
       {
-        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/info/2026/06/000063.html",
+        "url": "https://www.rolexboutique-hiltonplaza-osaka.jp/rolex/info/2026/06/000063.html",
         "title": "ロレックス ウォッチの買取サービスについて"
       }
     ],

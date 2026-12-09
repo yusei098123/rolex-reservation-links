@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T22:30+09:00",
-  "checked_at": "2026-12-08T22:30+09:00",
+  "updated_at": "2026-12-09T16:16+09:00",
+  "checked_at": "2026-12-09T16:16+09:00",
   "stores": [
     {
       "id": "namiki",
@@ -26,7 +26,7 @@
       "announce": "確定した人にだけメール",
       "note": "",
       "source": "auto",
-      "fetched_at": "2026-12-08T22:30+09:00",
+      "fetched_at": "2026-12-09T16:16+09:00",
       "fetch_ok": true
     },
     {
@@ -53,7 +53,7 @@
       "announce": "確定した人にだけメール",
       "note": "",
       "source": "auto",
-      "fetched_at": "2026-12-08T22:30+09:00",
+      "fetched_at": "2026-12-09T16:16+09:00",
       "fetch_ok": true
     },
     {
@@ -80,7 +80,7 @@
       "announce": "確定した人にメール",
       "note": "RCPO（認定中古）・買取査定の予約も同じページから選べます。",
       "source": "auto",
-      "fetched_at": "2026-12-08T22:30+09:00",
+      "fetched_at": "2026-12-09T16:16+09:00",
       "fetch_ok": true
     },
     {
@@ -124,7 +124,7 @@
       "announce": "毎週火曜15:00以降にメール",
       "note": "予約制は12/31来店分までの期間限定です。",
       "source": "auto",
-      "fetched_at": "2026-12-08T22:30+09:00",
+      "fetched_at": "2026-12-09T16:16+09:00",
       "fetch_ok": true
     },
     {
@@ -151,7 +151,7 @@
       "announce": "確定した人にだけメール",
       "note": "",
       "source": "auto",
-      "fetched_at": "2026-12-08T22:30+09:00",
+      "fetched_at": "2026-12-09T16:16+09:00",
       "fetch_ok": true
     },
     {
@@ -168,23 +168,27 @@
         "rule": "hilton"
       },
       "request": {
-        "start": "2026-12-02T10:00:00+09:00",
-        "end": "2026-12-06T23:59:00+09:00"
+        "start": "2026-12-09T10:00:00+09:00",
+        "end": "2026-12-13T23:59:00+09:00"
       },
       "request_note": "毎週水曜10:00〜日曜23:59（予約ページに記載）",
-      "visit": "12/14（月）〜12/20（日）",
-      "days": "12/16（水）は選べません",
+      "visit": "12/21（月）〜12/27（日）",
+      "days": "月〜日",
       "slots": "11:00 / 13:00 / 15:00 / 17:00",
       "slots_extra": "デイトナ専用枠：11:00 / 13:00 / 15:00",
       "announce": "確定した人にメール",
       "note": "デイトナ希望の人は「来店予約（コスモグラフ デイトナ）」を選びます。",
       "source": "auto",
-      "fetched_at": "2026-12-06T19:39+09:00",
-      "fetch_ok": false
+      "fetched_at": "2026-12-09T16:16+09:00",
+      "fetch_ok": true
     }
   ],
   "notices": {
     "lexia": [
+      {
+        "url": "https://www.rolexboutique-lexia.jp/info/2026/12/000311.html",
+        "title": "来店予約サービスのご案内"
+      },
       {
         "url": "https://www.rolexboutique-lexia.jp/info/2026/12/000309.html",
         "title": "12月の定休日について"

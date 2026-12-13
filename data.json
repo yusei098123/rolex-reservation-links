@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10T19:55+09:00",
-  "checked_at": "2026-12-13T18:50+09:00",
+  "updated_at": "2026-12-14T01:20+09:00",
+  "checked_at": "2026-12-14T01:20+09:00",
   "stores": [
     {
       "id": "namiki",
@@ -27,7 +27,7 @@
       "note": "",
       "source": "auto",
       "fetched_at": "2026-12-13T18:50+09:00",
-      "fetch_ok": true
+      "fetch_ok": false
     },
     {
       "id": "shinjuku",
@@ -54,7 +54,7 @@
       "note": "",
       "source": "auto",
       "fetched_at": "2026-12-13T18:50+09:00",
-      "fetch_ok": true
+      "fetch_ok": false
     },
     {
       "id": "omotesando",
@@ -81,7 +81,7 @@
       "note": "RCPO（認定中古）・買取査定の予約も同じページから選べます。",
       "source": "auto",
       "fetched_at": "2026-12-13T18:50+09:00",
-      "fetch_ok": true
+      "fetch_ok": false
     },
     {
       "id": "nihonbashi",
@@ -125,7 +125,7 @@
       "note": "予約制は12/31来店分までの期間限定です。",
       "source": "auto",
       "fetched_at": "2026-12-13T18:50+09:00",
-      "fetch_ok": true
+      "fetch_ok": false
     },
     {
       "id": "nagoya",
@@ -152,7 +152,7 @@
       "note": "",
       "source": "auto",
       "fetched_at": "2026-12-13T18:50+09:00",
-      "fetch_ok": true
+      "fetch_ok": false
     },
     {
       "id": "osaka",
@@ -180,7 +180,7 @@
       "note": "デイトナ希望の人は「来店予約（コスモグラフ デイトナ）」を選びます。",
       "source": "auto",
       "fetched_at": "2026-12-13T18:50+09:00",
-      "fetch_ok": true
+      "fetch_ok": false
     }
   ],
   "notices": {
